@@ -28,7 +28,26 @@ npm install
 cp .env.example .env.local
 ```
 
-3. Okay, you're almost there. Now all you need to do is start the development server. If you're using **npm**, the command is:
+3. If you want to run PostgreSQL locally with Docker, start the database container first:
+
+```
+docker compose -f docker/docker-compose.yml --env-file docker/.env up -d --build
+```
+
+Then make sure your `.env.local` contains a matching `DATABASE_URL`, for example:
+
+```
+DATABASE_URL="postgres://user:password@localhost:5432/dev_db"
+```
+
+Also set your app base URL values:
+
+```
+BETTER_AUTH_URL="http://localhost:3000"
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+```
+
+4. Okay, you're almost there. Now all you need to do is start the development server. If you're using **npm**, the command is:
 
 ```
 npm run dev
